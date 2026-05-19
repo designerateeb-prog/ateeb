@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ateeb Happy Birthday</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background: linear-gradient(135deg,#ff4e8a,#6a5cff);
+    color:white;
+}
+
+.page{
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.active{
+    display:flex;
+}
+
+h1{
+    font-size:50px;
+    margin-bottom:20px;
+    text-shadow:2px 2px 10px black;
+}
+
+p{
+    font-size:20px;
+    max-width:700px;
+    line-height:1.6;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff2e74;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.gallery{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.gallery img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid white;
+    box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+.wishes{
+    background:rgba(255,255,255,0.1);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>🎂 Ateeb Happy Birthday 🎉</h1>
+    <p>Today is your special day ✨</p>
+    <button onclick="nextPage(2)">Memories ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>📸 Beautiful Memories</h1>
+
+    <div class="gallery">
+        <img src="https://picsum.photos/300?1">
+        <img src="https://picsum.photos/300?2">
+        <img src="https://picsum.photos/300?3">
+    </div>
+
+    <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <div class="wishes">
+        <h1>💖 Birthday Wishes 💖</h1>
+
+        <p>
+            Happy Birthday Ateeb 🎂✨<br><br>
+
+            May your life always stay filled with happiness,
+            success, smiles and beautiful moments ❤️<br><br>
+
+            Stay blessed, stay happy and keep shining like a star 🌟
+        </p>
+
+        <button onclick="nextPage(1)">Restart 🔄</button>
+    </div>
+</div>
+
+<script>
+function nextPage(pageNumber){
+
+    document.querySelectorAll('.page').forEach(page=>{
+        page.classList.remove('active');
+    });
+
+    document.getElementById('page' + pageNumber).classList.add('active');
+}
+</script>
+
+</body>
+</html>
